@@ -2,22 +2,22 @@
   "tiles": [
     {
       "id": "2022-embeddings",
-      "label": "2022 Embeddings A",
+      "label": "2022 Embeddings",
       "file": "2022-embeddings.js"
     },
     {
       "id": "2023-embeddings",
-      "label": "2023 Embeddings B",
+      "label": "2023 Embeddings",
       "file": "2023-embeddings.js"
     },
     {
       "id": "2024-embeddings",
-      "label": "2024 Embeddings C",
+      "label": "2024 Embeddings",
       "file": "2024-embeddings.js"
     },
     {
       "id": "2025-embeddings",
-      "label": "2025 Embeddings C",
+      "label": "2025 Embeddings",
       "file": "2025-embeddings.js"
     }
   ]
