@@ -8,7 +8,7 @@ col = 2740
 sz = 256
 
 def read_geo_tif(file_name: Path):
-    """Returns: data of shape (bands, height, width), transform, CRS"""
+    """Returns: data of shape  height, width, bands), transform, CRS"""
     with rasterio.open(file_name, mode="r") as src:
         src_arr = src.read()
 
