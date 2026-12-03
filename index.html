@@ -8,20 +8,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="compare.css">
 </head>
 <body>
 <main>
   <h1>Tessera channel viewer</h1>
-  <p class="sub" id="meta">Loading tiles…</p>
 
-  <div class="bar">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-embed" data-tab="embed" aria-selected="true">Embedding channels</button>
+    <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false" tabindex="-1">Surface fuel maps</button>
+  </div>
+  <p class="sub" id="meta" data-panel="embed">Loading tiles…</p>
+
+  <div class="bar" data-panel="embed">
     <label class="pick">Tile
       <span class="sel"><select id="tile" disabled></select></span>
     </label>
   </div>
-  <p class="status" id="status" role="status"></p>
+  <p class="status" id="status" role="status" data-panel="embed"></p>
 
-  <div class="stage" id="stage">
+  <div class="stage" id="stage" data-panel="embed">
     <div class="view">
       <div class="frame">
         <canvas id="cv" aria-label="Embedding channels rendered as RGB"></canvas>
@@ -52,7 +58,40 @@
       <span class="end" id="maxlabel">0</span>
     </div>
   </div>
+
+  <section data-panel="compare" hidden>
+    <p class="sub">
+      Our team trained a U-Net neural network to predict
+      <a href="https://csfs.colostate.edu/2023/07/28/surface-and-canopy-fuels-in-the-2022-co-wra-update/" target="_blank" rel="noopener noreferrer">surface fuels</a>
+      from Tessera embeddings around Fort Collins, CO.
+      The model was trained using supervised learning on 2022 target data published by the CO Forest Service.
+    </p>
+    <br>
+    <p class="sub">Explore the generated fuel maps in the viewer below.</p>
+
+    <div class="bar">
+      <label class="pick">Left <span class="sel"><select id="cmp-left"></select></span></label>
+      <label class="pick">Right <span class="sel"><select id="cmp-right"></select></span></label>
+      <button type="button" class="cmp-swap" id="cmp-swap">Swap</button>
+    </div>
+    <div class="cmp-layout">
+      <div class="cmp-main">
+      <div class="cmp-frame" id="cmp-frame">
+        <div class="cmp-layer"><img id="cmp-img-r" alt="" draggable="false"><span class="cmp-tag r" id="cmp-tag-r"></span></div>
+        <div class="cmp-layer top"><img id="cmp-img-l" alt="" draggable="false"><span class="cmp-tag l" id="cmp-tag-l"></span></div>
+        <button type="button" class="cmp-grip" id="cmp-grip" role="slider" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></button>
+      </div>
+      <div class="cmp-pixel" id="cmp-readout"></div>
+      </div>
+      <aside class="cmp-legend" aria-label="Legend">
+        <h2>Surface fuel models</h2>
+        <p>Comprehensive descriptions of these fuel codes can be found <a href="https://coloradoforestatlas.org/customers/colorado/manuals/CO-WRA_2022_Surface_Fuels_Models_Methodology_Report_20230602.pdf" target="_blank" rel="noopener noreferrer">in the report.</a></p>
+        <ul id="cmp-legend"></ul>
+      </aside>
+    </div>
+  </section>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="compare.js"></script>
 </body>
 </html>

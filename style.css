@@ -1,3 +1,4 @@
+html { scrollbar-gutter: stable; }
 :root{
   color-scheme: light;
   --bg:#e8ebe9; --panel:#f6f7f5; --ink:#1c2427; --muted:#5c686b; --line:#c9d0cd; --accent:#0d6e6e; --err:#b3261e;
@@ -13,6 +14,7 @@ main{max-width:980px; margin:0 auto; padding:24px 20px 32px}
 h1{font-size:22px; line-height:1.2; margin:0 0 4px; font-weight:600; letter-spacing:-0.01em}
 .sub{margin:0; color:var(--muted)}
 .bar{margin:20px 0 12px}
+.bar label {padding-right: 20px;}
 .pick{display:inline-flex; align-items:center; gap:10px; color:var(--muted)}
 .sel{position:relative; display:inline-block; max-width:70vw}
 .sel::after{content:""; position:absolute; right:14px; top:50%; width:7px; height:7px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:translateY(-70%) rotate(45deg); pointer-events:none}
