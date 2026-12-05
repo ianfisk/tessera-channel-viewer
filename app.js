@@ -150,7 +150,7 @@
    });
 
    slider.addEventListener('input', render);
-   $('stage').addEventListener('wheel', e => {
+   cv.addEventListener('wheel', e => {   // only while the pointer is over the image
      e.preventDefault();
      slider.value = Math.min(+slider.max, Math.max(0, +slider.value + (e.deltaY > 0 ? 1 : -1)));
      render();
