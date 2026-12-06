@@ -36,7 +36,7 @@ canvas{display:block; width:100%; max-height:62vh; object-fit:contain; image-ren
 .panel{padding:0}
 .phead{display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:flex-end; margin-bottom:8px; min-height:54px; font-variant-numeric:tabular-nums;}
 #pxhead{color:var(--muted)}
-.pxcolor{display:inline-flex; align-items:center; gap:8px}
+.pxcolor{display:inline-flex; align-items:center; gap:8px;margin-bottom: 4px;}
 .sw{width:18px; height:18px; border-radius:4px; border:1px solid var(--line); display:inline-block}
 .tscroll{overflow-x:auto}
 table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; white-space:nowrap}
