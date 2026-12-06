@@ -13,7 +13,7 @@ main{max-width:980px; margin:0 auto; padding:24px 20px 32px}
 h1,h2{color:var(--head)}
 h1{font-size:26px; line-height:1.2; margin:0 0 24px; font-weight:700; letter-spacing:.02em; text-transform:lowercase}
 ::selection{background:rgb(59 130 246 / .25)}
-a{color:inherit; text-decoration:none; background:var(--hl); padding:0 .2em; border-radius:2px}
+a{color:inherit; text-decoration:none; background:var(--hl); padding:0 .2em; border-radius:2px; border-bottom: 1px solid lightgray;}
 a:hover{background:#fde047}
 .sub{margin:0; color:var(--muted)}
 .bar{margin:20px 0 12px}
@@ -34,7 +34,7 @@ canvas{display:block; width:100%; max-height:62vh; object-fit:contain; image-ren
 #cv{cursor:crosshair}
 #ov{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; image-rendering:auto}
 .panel{padding:0}
-.phead{display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:center; margin-bottom:8px; min-height:1.6em; font-variant-numeric:tabular-nums}
+.phead{display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:flex-end; margin-bottom:8px; min-height:54px; font-variant-numeric:tabular-nums;}
 #pxhead{color:var(--muted)}
 .pxcolor{display:inline-flex; align-items:center; gap:8px}
 .sw{width:18px; height:18px; border-radius:4px; border:1px solid var(--line); display:inline-block}
@@ -52,4 +52,4 @@ th:last-child,td:last-child{padding-right:0}
 .rail .end{color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums}
 .track{position:relative; width:44px; height:var(--rh); touch-action:none}
 .track input{position:absolute; left:50%; top:50%; width:var(--rh); margin:0; transform:translate(-50%,-50%) rotate(90deg); accent-color:var(--accent); cursor:pointer}
-@media (max-width:520px){ main{padding:16px 12px 24px} .rail{width:52px} .stage{gap:10px} }
+@media (max-width:520px){ main{padding:16px 12px 40px} .rail{width:52px} .stage{gap:10px} }

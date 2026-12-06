@@ -11,7 +11,7 @@
    const NAMES = ['Red', 'Green', 'Blue'];
    const COLORS = ['#e5484d', '#30a46c', '#3e63dd'];
    const OV_SCALE = 8;   // overlay canvas resolution relative to the tile grid
-   const HINT = 'Hover over the image to inspect a pixel. Click to pin it; click again or press Escape to release.';
+   const HINT = 'Hover over the image to inspect a pixel. Click to pin it. Click again or press Escape to release.';
 
    const cache = new Map();   // tile id -> prepared tile
    let tile = null, token = 0, hover = null, pinned = null;
@@ -72,7 +72,7 @@
        slider.value = Math.min(+slider.value, +slider.max);
        $('maxlabel').textContent = slider.max;
        meta.textContent = entry.label + ': ' + t.W + ' × ' + t.H + ' pixels, ' + t.C +
-         ' channels. Three consecutive channels are shown as red, green and blue.';
+         ' channels. Three consecutive channels are shown as red, green, and blue.';
        history.replaceState(null, '', '#' + entry.id);
        setStatus('');
        render();
@@ -150,11 +150,11 @@
    });
 
    slider.addEventListener('input', render);
-   cv.addEventListener('wheel', e => {   // only while the pointer is over the image
-     e.preventDefault();
-     slider.value = Math.min(+slider.max, Math.max(0, +slider.value + (e.deltaY > 0 ? 1 : -1)));
-     render();
-   }, { passive: false });
+  //  cv.addEventListener('wheel', e => {   // only while the pointer is over the image
+  //    e.preventDefault();
+  //    slider.value = Math.min(+slider.max, Math.max(0, +slider.value + (e.deltaY > 0 ? 1 : -1)));
+  //    render();
+  //  }, { passive: false });
 
    (async function init() {
      try {

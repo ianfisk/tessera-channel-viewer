@@ -156,7 +156,7 @@ function showPixel(p) {
   const hits = byColor.get((p.R << 16) | (p.G << 8) | p.B);
   if (!hits) return card(`rgb(${p.R},${p.G},${p.B})`, 'No legend match', where);
   card(hits[0][1], hits.map(h => `<div><b>${h[0]}</b> ${h[2]}</div>`).join(''),
-    where + (hits.length > 1 ? ' · these classes share a color, so the pixel cannot tell them apart' : ''));
+    where + (hits.length > 1 ? ' · these classes share a color' : ''));
 }
 
 function queueInspect(e) {
